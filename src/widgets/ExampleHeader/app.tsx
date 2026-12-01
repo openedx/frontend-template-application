@@ -1,6 +1,7 @@
 import { App, LinkMenuItem, WidgetOperationTypes } from '@openedx/frontend-base';
 
 import { templateRole } from '../../constants';
+import messages from './messages';
 
 const app: App = {
   appId: 'org.openedx.frontend.app.template.exampleHeader',
@@ -11,7 +12,7 @@ const app: App = {
       op: WidgetOperationTypes.APPEND,
       element: (
         <LinkMenuItem
-          label="Example Menu"
+          label={messages['template.exampleHeader.link']}
           role={templateRole}
           variant="navLink"
         />

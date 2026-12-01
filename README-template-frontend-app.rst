@@ -21,7 +21,7 @@ frontend-app-[PLACEHOLDER]
     :alt: Continuous Integration
 
 .. |codecov-badge| image:: https://codecov.io/github/openedx/frontend-app-[PLACEHOLDER]/coverage.svg?branch=main
-    :target: https://codecov.io/github/openedx/frontend-app[PLACEHOLDER]?branch=main
+    :target: https://codecov.io/github/openedx/frontend-app-[PLACEHOLDER]?branch=main
     :alt: Codecov
 
 Purpose

@@ -15,8 +15,10 @@ jobs:
   release:
     name: Release
     # This template does not itself publish.  Copies made from it do, as soon
-    # as they have credentials, with no change to this file.
-    if: github.repository != 'openedx/frontend-template-application'
+    # as they have credentials, with no change to this file.  The check is on
+    # the template flag rather than the repository name, so that renaming the
+    # copy doesn't touch it.
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
