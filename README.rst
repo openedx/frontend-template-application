@@ -105,10 +105,13 @@ settings. Once your new repository exists, set up the following by hand:
    ``Lockfile Version check`` jobs. Leave room for a maintainer to push
    ``stable`` non-fast-forward, which is how a major graduates.
 
-2. **Secrets.** ``CODECOV_TOKEN`` for coverage uploads, and publishing
-   credentials for ``semantic-release``. Both ``.releaserc`` and the
-   ``Release CI`` workflow ship ready to use; the workflow publishes from any
-   repository other than this template.
+2. **Secrets and publishing.** ``CODECOV_TOKEN`` for coverage uploads, and
+   ``OPENEDX_SEMANTIC_RELEASE_GITHUB_TOKEN`` for ``semantic-release`` to tag
+   and create GitHub releases. Publishing to NPM uses OIDC rather than a
+   token, so it needs no secret: instead, add the ``Release CI`` workflow as
+   a `trusted publisher`_ for your package on npmjs.com. Both ``.releaserc``
+   and the workflow ship ready to use; the workflow publishes from any
+   repository that is not flagged as a template.
 
 3. **``catalog-info.yaml``**, so the component appears in Backstage with the
    right name, description, owner and links. See `OEP-55`_.
@@ -118,6 +121,7 @@ settings. Once your new repository exists, set up the following by hand:
    on the ``latest`` dist-tag. The branch layout is described in your new
    repository's README, and settled in `OEP-10 ADR 0002`_.
 
+.. _trusted publisher: https://docs.npmjs.com/trusted-publishers
 .. _OEP-55: https://docs.openedx.org/projects/openedx-proposals/en/latest/processes/oep-0055-proc-project-maintainers.html
 .. _OEP-10 ADR 0002: https://docs.openedx.org/projects/openedx-proposals/en/latest/processes/oep-0010/decisions/0002-frontend-stable-branches.html
 
@@ -138,7 +142,7 @@ subject to both CI and branch protection rules.
 The same goes for the release setup: ``.releaserc`` and the ``Release CI``
 workflow are here so that copies get a working, `OEP-10 ADR 0002`_-conformant
 one without editing anything. This repository is not itself published, so the
-workflow's job is gated on the repository name and never runs here. Keep both
+workflow's job is gated on the template flag and never runs here. Keep both
 in sync with the ADR rather than with whatever any one app repository happens
 to be doing.
 

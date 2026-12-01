@@ -5,7 +5,7 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: "frontend-template-application"
-  description: "A template for Open edX micro-frontend applications."
+  description: "A template for Open edX frontend applications."
   links:
     - url: "https://github.com/openedx/frontend-template-application/blob/main/README.rst"
       title: "README"

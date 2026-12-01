@@ -10,18 +10,19 @@ exposes an extension point consumers can fill via `site.config.*.tsx`.
 ## Example: appending a widget from site config
 
 ```tsx
-import { WidgetOperationTypes } from '@openedx/frontend-base';
-import { exampleSlotId } from '@openedx/frontend-template-application/src/slots/ExampleSlot/ExampleSlot';
+import { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';
+import { templateApp } from '@openedx/frontend-template-application';
 
 const siteConfig: SiteConfig = {
   // ...
   apps: [
+    templateApp,
     {
-      ...templateApp,
+      appId: 'my.app',
       slots: [
         {
-          slotId: exampleSlotId,
-          id: 'org.openedx.frontend.widget.template.example.hello',
+          slotId: 'org.openedx.frontend.slot.template.example.v1',
+          id: 'my.widget',
           op: WidgetOperationTypes.APPEND,
           element: <p>Hello from a site-supplied widget!</p>,
         },
@@ -29,4 +30,6 @@ const siteConfig: SiteConfig = {
     },
   ],
 };
+
+export default siteConfig;
 ```

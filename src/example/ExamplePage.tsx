@@ -1,14 +1,19 @@
+import { useIntl } from '@openedx/frontend-base';
 import { Container } from '@openedx/paragon';
 import ExampleSlot from '@src/slots/ExampleSlot/ExampleSlot';
+import messages from './messages';
 
-const ExamplePage = () => (
-  <main>
-    <Container className="py-5">
-      <h1>Example Page</h1>
-      <p>Hello world!</p>
-      <ExampleSlot />
-    </Container>
-  </main>
-);
+const ExamplePage = () => {
+  const { formatMessage } = useIntl();
+  return (
+    <main>
+      <Container className="py-5">
+        <h1>{formatMessage(messages['template.example.heading'])}</h1>
+        <p>{formatMessage(messages['template.example.greeting'])}</p>
+        <ExampleSlot />
+      </Container>
+    </main>
+  );
+};
 
 export default ExamplePage;
